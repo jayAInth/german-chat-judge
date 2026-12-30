@@ -27,7 +27,7 @@ uv run judge run examples/chats.jsonl --samples 3 --out candidate.json
 
 One chat per line: `{"id": "...", "facts": "what is true about the shop and the order", "turns": [{"role": "customer", "text": "..."}, {"role": "agent", "text": "..."}]}`. The judge can only check claims against `facts` and the legal notes in the rubric.
 
-Website: `cd web && npm ci && npm run dev`. It shows the saved runs and calls no model. `web/amplify.jsonc` holds the AWS Amplify settings (root directory `web`).
+Website: `cd web && npm ci && npm run dev`. It shows the saved runs and calls no model. AWS Amplify builds it from `web/` after each change on the main branch (`npm ci`, `npm run build`, output `dist`).
 
 ## How it works
 

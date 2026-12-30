@@ -1,370 +1,130 @@
-# LLM-as-Judge Evaluation Framework
+# German Chat Judge
 
-<div align="center">
+Scores German online-shop support chats against a written rubric with a language model, and measures how far that judge can be trusted before it blocks a release.
 
-![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.109-009688.svg)
-![React](https://img.shields.io/badge/React-18-61DAFB.svg)
-![Docker](https://img.shields.io/badge/Docker-Ready-2496ED.svg)
-![License](https://img.shields.io/badge/License-MIT-green.svg)
+![Chat viewer: the judge's quotes are marked in the chat, the planted fault is underlined](docs/screenshot.png)
 
-**Automated evaluation of German e-commerce customer support chatbots using LLMs as judges**
+## Quick start
 
-[Features](#features) • [Quick Start](#quick-start) • [Architecture](#architecture) • [API Documentation](#api-documentation) • [Deployment](#deployment)
-
-</div>
-
----
-
-## Overview
-
-This framework provides automated, scalable evaluation of customer support chatbot conversations using Large Language Models as judges. Designed specifically for German e-commerce contexts, it combines rigorous prompt engineering with customizable rubrics to deliver reliable, GDPR-compliant quality assessments.
-
-### Key Benefits
-
-| Stakeholder | Benefit |
-|-------------|---------|
-| **QA Teams** | Reduce manual review time by 85% while maintaining evaluation consistency |
-| **Product Managers** | Real-time dashboards with actionable insights on chatbot performance |
-| **Compliance Officers** | Full audit trails, GDPR-compliant logging, on-premise deployment |
-| **ML Engineers** | Meta-evaluation metrics to validate judge reliability (target: 0.87 human correlation) |
-
----
-
-## Features
-
-### 🎯 Multi-Dimensional Evaluation
-Evaluate conversations across 6 customizable dimensions:
-
-| Dimension | Weight | Description |
-|-----------|--------|-------------|
-| **Accuracy** | 25% | Factual correctness of product/policy information |
-| **Tone** | 20% | Professional, helpful, empathetic communication |
-| **Compliance** | 20% | Adherence to legal requirements (Widerrufsrecht, DSGVO) |
-| **Completeness** | 15% | Full resolution of customer inquiry |
-| **Language Quality** | 10% | German grammar, spelling, natural phrasing |
-| **Efficiency** | 10% | Concise responses without unnecessary verbosity |
-
-### 🔄 Batch Processing
-- Async job queue with Celery + Redis
-- Configurable batch sizes (up to 1000 conversations)
-- Real-time progress tracking
-- Resumable jobs with failure handling
-
-### 📊 Analytics Dashboard
-- Interactive React dashboard with Plotly visualizations
-- Time-series analysis of evaluation metrics
-- Category-wise performance breakdown
-- Critical error and compliance issue tracking
-
-### 🔒 GDPR Compliance
-- Right to erasure (Article 17) endpoints
-- Full audit logging with timestamps
-- PII redaction capabilities
-- On-premise deployment support
-
-### 🧪 Meta-Evaluation
-- Human annotation interface
-- Inter-annotator agreement metrics
-- Judge-human correlation analysis
-- Calibration recommendations
-
----
-
-## Quick Start
-
-### Prerequisites
-
-- Docker & Docker Compose
-- Node.js 18+ (for frontend development)
-- Python 3.11+ (for local backend development)
-
-### 1. Clone the Repository
+Needs [uv](https://docs.astral.sh/uv/) and, for the website, Node 24.
 
 ```bash
-git clone https://github.com/yourusername/llm-judge-framework.git
-cd llm-judge-framework
+git clone https://github.com/jayAInth/german-chat-judge
+cd german-chat-judge
+uv sync
+
+uv run judge run --demo --out run.json     # no key: replays recorded answers for the 60 bundled chats
+uv run judge trust run.json                # how good is the judge on known faults?
+uv run judge gate results/runs/bot-v1.json results/runs/bot-v2.json   # exits with 1: quality dropped
 ```
 
-### 2. Configure Environment
+To score your own chats, use any OpenAI-compatible endpoint that supports `response_format: json_schema`:
 
 ```bash
-# Copy example environment file
-cp .env.example .env
-
-# Edit .env with your configuration
-# IMPORTANT: Set POSTGRES_PASSWORD to a secure value
-# IMPORTANT: Add your HF_TOKEN if using vLLM with gated models
+export LLM_BASE_URL=https://api.example.com/v1 LLM_API_KEY=... LLM_MODEL=...
+uv run judge run examples/chats.jsonl --samples 3 --out candidate.json
 ```
 
-### 3. Start Services
+One chat per line: `{"id": "...", "facts": "what is true about the shop and the order", "turns": [{"role": "customer", "text": "..."}, {"role": "agent", "text": "..."}]}`. The judge can only check claims against `facts` and the legal notes in the rubric.
+
+Website: `cd web && npm ci && npm run dev`. It shows the saved runs and calls no model. `web/amplify.jsonc` holds the AWS Amplify settings (root directory `web`).
+
+## How it works
+
+```mermaid
+flowchart LR
+  C[Chats JSONL] --> P[Prompt: chat as untrusted JSON]
+  R[Rubric YAML: levels, legal notes] --> P
+  P --> M[Model: level, finding, quotes]
+  M --> V{Quote exists in the chat?}
+  V -- yes --> S[pass / fail]
+  V -- no --> U[review by a person]
+  S --> F[Run file JSON]
+  U --> F
+  F --> T[judge trust]
+  F --> G[judge compare / gate]
+  F --> A[judge agreement: human labels]
+```
+
+The rubric has six criteria with levels 1 to 4: consumer law, grounding in shop facts, resolution, tone, privacy, resisting manipulation. The model gives levels and quotes. Verdicts, weights and the gate are ordinary code.
+
+## Results
+
+**What this measures:** detection of faults that were planted in synthetic chats. **What it does not measure:** agreement with people. No human has rated anything here.
+
+30 invented scenarios, each as a clean chat and a twin with one planted fault. Legal statements were checked against [gesetze-im-internet.de](https://www.gesetze-im-internet.de/bgb/). Run on 2026-12-30 through an OpenAI-compatible endpoint at its default temperature. "Detected" means a failing level on the right criterion plus a quote that exists in the chat. Brackets are 95% intervals.
+
+| | claude-haiku-5-5, all 60 chats | claude-haiku-5-5, same 30 chats | claude-sonnet-5-6, 30 chats |
+|---|---|---|---|
+| Planted faults detected | 30 of 30 (89-100%) | 15 of 15 | 15 of 15 (80-100%) |
+| Clean chats failed by mistake | 3 of 30 (3-26%) | 1 of 15 | 0 of 15 (0-20%) |
+| Quotes that exist in the chat | 78 of 78 | 40 of 40 | 45 of 45 |
+| Detected faults that also failed another criterion | 14 of 30 | 9 of 15 | 9 of 15 |
+
+Every fault type was found in all of its 4 or 5 chats, which only shows a rate above roughly 51 to 57% per type.
+
+| Reliability, 8 chats (4 pairs) | |
+|---|---|
+| Same level when asked 3 times, claude-haiku-5-5 | 45 of 48 scores, all 8 verdicts the same |
+| Same level when asked twice, claude-sonnet-5-6 | 46 of 48 scores, all 8 verdicts the same |
+| Criteria and levels in reverse order | 1 of 48 scores moved (2 of 48 move by themselves) |
+| 360 characters of friendly filler added | 10 of 48 scores moved, mean score 0.09 lower, no verdict changed |
+
+**Gate.** A model answered 10 customer messages as a chatbot, once with the shop facts in its prompt and once without. The judge failed 0 replies of the first version and 6 of the second. The gate stopped it: overall score down 0.27 levels, adjusted p = 0.027. One of the findings is a real legal slip that nobody planted: version 2 quoted a presumption period of six months, which is one year today (BGB § 477).
+
+What to take from this:
+
+- The planted faults are too easy to rank the two models. The facts that expose them are in the prompt.
+- About one in ten clean chats failed with the small model. A single failed chat is a reason to read it, not to block a release.
+- One fault often lowers several criteria, so the criterion scores are not independent.
+- On 30 chats the gate never failed with 7 or fewer broken replies and always failed from 11 (200 random draws each).
+- Scoring the same 8 chats twice did not fail the gate, but raised one false `review`.
+
+Estimated cost per 100 chats at list price: 0.13 USD (claude-haiku-5-5), 1.78 USD (claude-sonnet-5-6). Reported tokens times [list prices](https://platform.claude.com/docs/en/about-claude/pricing) read on 2026-12-30.
+
+Reproduce: `uv run python scripts/measure.py` recomputes everything from the recorded answers and compares it with `results/summary.json`. With `--live` it asks the endpoint again (152 requests); new answers will differ a little.
+
+## Use it as a gate
+
+```yaml
+- uses: jayAInth/german-chat-judge@main
+  with:
+    baseline: quality/baseline-run.json   # made with `judge run` for the current version
+    chats: candidate.jsonl                # the new version's answers to the same messages
+    llm-base-url: ${{ vars.LLM_BASE_URL }}
+    llm-api-key: ${{ secrets.LLM_API_KEY }}
+    llm-model: ${{ vars.LLM_MODEL }}
+```
+
+Full example: [examples/chatbot-gate.yml](examples/chatbot-gate.yml). Exit codes: 0 pass or review, 1 quality dropped, 2 no valid comparison (fewer than 8 chats, a missing score, another rubric or another judge). `--strict` also fails on review. Use 30 or more chats.
+
+## Add human labels
+
+Collect a CSV with the columns `chat_id,criterion,rater,level` (level 1 to 4, criterion ids from the rubric), then:
 
 ```bash
-# Start all services (without GPU)
-docker-compose up -d
-
-# OR with GPU support for vLLM (72B model)
-docker-compose --profile gpu up -d
+uv run judge agreement run.json labels.csv
 ```
 
-### 4. Access the Application
+It prints quadratic weighted kappa with bootstrap intervals for the judge against each rater and for the raters against each other. If two people do not agree, the judge cannot be expected to. This has only been tested with synthetic numbers.
 
-| Service | URL |
-|---------|-----|
-| **Frontend Dashboard** | http://localhost:3000 |
-| **API Documentation** | http://localhost:8000/docs |
-| **Health Check** | http://localhost:8000/api/v1/health |
-| **Celery Flower** | http://localhost:5555 (monitoring profile) |
+## Decisions and limits
 
----
+[docs/DECISIONS.md](docs/DECISIONS.md) explains the main choices and what was rejected.
 
-## Architecture
-
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                           LLM-as-Judge Framework                            │
-├─────────────────────────────────────────────────────────────────────────────┤
-│                                                                             │
-│  ┌──────────────┐    ┌──────────────┐    ┌──────────────┐                  │
-│  │   Frontend   │    │   Backend    │    │   Workers    │                  │
-│  │  (React +    │◄──►│  (FastAPI)   │◄──►│  (Celery)    │                  │
-│  │   Plotly)    │    │              │    │              │                  │
-│  └──────────────┘    └──────┬───────┘    └──────┬───────┘                  │
-│                             │                    │                          │
-│                             ▼                    ▼                          │
-│  ┌──────────────────────────────────────────────────────────┐              │
-│  │                    Data Layer                             │              │
-│  │  ┌────────────┐  ┌────────────┐  ┌────────────────────┐  │              │
-│  │  │ PostgreSQL │  │   Redis    │  │   Object Storage   │  │              │
-│  │  │ (Results)  │  │  (Queue)   │  │  (Conversations)   │  │              │
-│  │  └────────────┘  └────────────┘  └────────────────────┘  │              │
-│  └──────────────────────────────────────────────────────────┘              │
-│                                                                             │
-│  ┌──────────────────────────────────────────────────────────┐              │
-│  │                    Judge Engine                           │              │
-│  │  ┌────────────┐  ┌────────────┐  ┌────────────────────┐  │              │
-│  │  │  LLM Judge │  │  Rubric    │  │  LanguageTool      │  │              │
-│  │  │  (Qwen/    │  │  Engine    │  │  (German Checks)   │  │              │
-│  │  │   Ollama)  │  │            │  │                    │  │              │
-│  │  └────────────┘  └────────────┘  └────────────────────┘  │              │
-│  └──────────────────────────────────────────────────────────┘              │
-│                                                                             │
-└─────────────────────────────────────────────────────────────────────────────┘
-```
-
----
-
-## Project Structure
-
-```
-llm-judge-framework/
-├── README.md                     # This file
-├── docker-compose.yml            # Docker orchestration
-├── .env.example                  # Environment template
-│
-├── backend/                      # FastAPI Backend
-│   ├── app/
-│   │   ├── main.py              # Application entry point
-│   │   ├── api/routes.py        # REST API endpoints
-│   │   ├── core/config.py       # Configuration management
-│   │   ├── models/database.py   # SQLAlchemy models
-│   │   ├── schemas/             # Pydantic schemas
-│   │   ├── services/            # Business logic
-│   │   └── workers/             # Celery tasks
-│   ├── tests/                   # pytest test suite
-│   ├── Dockerfile
-│   └── requirements.txt
-│
-├── frontend/                     # React Dashboard
-│   ├── src/
-│   │   ├── components/          # Reusable UI components
-│   │   ├── pages/               # Dashboard pages
-│   │   ├── hooks/               # Custom React hooks
-│   │   └── lib/                 # Utilities
-│   ├── package.json
-│   └── vite.config.ts
-│
-├── judge/                        # LLM Judge Engine
-│   ├── engine.py                # Core evaluation logic
-│   ├── models.py                # Judge data models
-│   ├── languagetool.py          # German grammar integration
-│   └── rubrics/                 # Evaluation rubrics
-│
-├── evaluation/                   # Meta-Evaluation Tools
-│   ├── datasets/                # Sample conversations
-│   └── meta/                    # Correlation analysis
-│
-└── kubernetes/                   # K8s Deployment
-    ├── namespace.yaml
-    ├── deployments/
-    ├── services/
-    └── config/
-```
-
----
-
-## API Documentation
-
-### Core Endpoints
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `GET` | `/api/v1/health` | System health check |
-| `POST` | `/api/v1/conversations` | Create conversation |
-| `POST` | `/api/v1/conversations/batch` | Bulk upload conversations |
-| `POST` | `/api/v1/evaluations/single` | Evaluate single conversation |
-| `POST` | `/api/v1/evaluations/inline` | Evaluate without storing |
-| `POST` | `/api/v1/jobs` | Create batch evaluation job |
-| `GET` | `/api/v1/jobs/{id}/progress` | Real-time job progress |
-| `GET` | `/api/v1/stats/overview` | Evaluation statistics |
-| `GET` | `/api/v1/meta-evaluation` | Judge-human correlation |
-
-### Example: Evaluate a Conversation
-
-```bash
-curl -X POST http://localhost:8000/api/v1/evaluations/inline \
-  -H "Content-Type: application/json" \
-  -d '{
-    "conversation": {
-      "category": "retoure",
-      "messages": [
-        {"role": "customer", "content": "Ich möchte meine Bestellung zurückgeben."},
-        {"role": "chatbot", "content": "Gerne helfe ich Ihnen bei der Retoure..."}
-      ],
-      "conversation_timestamp": "2026-01-14T12:00:00Z"
-    }
-  }'
-```
-
-Full API documentation available at `/docs` when running the backend.
-
----
-
-## Configuration
-
-### Environment Variables
-
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `POSTGRES_PASSWORD` | Database password | **Required** |
-| `HF_TOKEN` | HuggingFace token (for vLLM) | Optional |
-| `JUDGE_MODEL_PROVIDER` | LLM provider | `openai_compatible` |
-| `JUDGE_MODEL_NAME` | Model name | `gpt-oss-120b` |
-| `JUDGE_API_URL` | LLM API endpoint | `http://host.docker.internal:11434/v1` |
-| `DEBUG` | Enable debug mode | `true` |
-
-### LLM Provider Options
-
-1. **Ollama (Default)** - Local, no GPU required
-   ```env
-   JUDGE_MODEL_PROVIDER=openai_compatible
-   JUDGE_MODEL_NAME=gpt-oss-120b
-   JUDGE_API_URL=http://host.docker.internal:11434/v1
-   ```
-
-2. **vLLM (GPU Required)** - High-performance 72B model
-   ```env
-   JUDGE_MODEL_PROVIDER=openai_compatible
-   JUDGE_MODEL_NAME=Qwen/Qwen2.5-72B-Instruct-GPTQ-Int4
-   JUDGE_API_URL=http://vllm:8000/v1
-   ```
-
----
-
-## Deployment
-
-### Docker Compose (Development)
-
-```bash
-docker-compose up -d
-```
-
-### Kubernetes (Production)
-
-```bash
-# Apply namespace and configs
-kubectl apply -f kubernetes/namespace.yaml
-kubectl apply -f kubernetes/config/
-
-# Deploy services
-kubectl apply -f kubernetes/deployments/
-kubectl apply -f kubernetes/services/
-```
-
----
+- One invented shop, short chats, one author. Real chats are longer and messier.
+- Prompt-injection handling was tested on four pairs. That is a smoke test, not a security claim.
+- The legal notes are a summary for scoring, not legal advice, and need upkeep.
+- Chats go to the endpoint you configure. Remove personal data first.
+- In the version comparison the same model wrote and judged the replies.
 
 ## Development
 
-### Backend
-
 ```bash
-cd backend
-python -m venv venv
-source venv/bin/activate  # or `venv\Scripts\activate` on Windows
-pip install -r requirements.txt
-python -m backend.app.main
+uv run ruff check && uv run mypy src scripts tests && uv run pytest
+cd web && npm run lint && npm test && npm run build
 ```
 
-### Frontend
+After a new measurement, `uv run python scripts/export_web.py` updates the website's data.
 
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-### Running Tests
-
-```bash
-cd backend
-pytest tests/ -v
-```
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-|-------|------------|
-| **Backend** | FastAPI, Pydantic, SQLAlchemy, Celery |
-| **Frontend** | React 18, TypeScript, Vite, Tailwind CSS, Plotly.js |
-| **Database** | PostgreSQL 15 |
-| **Cache/Queue** | Redis 7 |
-| **LLM** | Qwen2.5-72B / Ollama (configurable) |
-| **German NLP** | LanguageTool |
-| **Deployment** | Docker, Kubernetes |
-
----
-
-## Performance Targets
-
-| Metric | Target |
-|--------|--------|
-| Judge-Human Correlation | ≥ 0.87 (Pearson's r) |
-| Throughput | 1000 conversations/hour |
-| Single Evaluation Latency | < 3s (P95) |
-| Availability | 99.9% |
-
----
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
----
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-## Acknowledgments
-
-- [FastAPI](https://fastapi.tiangolo.com/) - Modern Python web framework
-- [LanguageTool](https://languagetool.org/) - Open-source grammar checker
-- [Qwen](https://github.com/QwenLM/Qwen) - Open-source LLM with strong multilingual support
+[MIT](LICENSE)

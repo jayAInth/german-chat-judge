@@ -1,0 +1,20 @@
+# Copy to .github/workflows/ in the repository of your chatbot.
+name: Chatbot quality
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Your own step: let the new version answer a fixed set of customer messages and write
+      # one {"id", "facts", "turns"} object per line.
+      - run: ./scripts/answer-test-messages.sh > candidate.jsonl
+      - uses: jayAInth/german-chat-judge@main
+        with:
+          baseline: quality/baseline-run.json
+          chats: candidate.jsonl
+          llm-base-url: ${{ vars.LLM_BASE_URL }}
+          llm-api-key: ${{ secrets.LLM_API_KEY }}
+          llm-model: ${{ vars.LLM_MODEL }}

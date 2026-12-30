@@ -1,0 +1,673 @@
+{
+ "format": "judge-run/1",
+ "mode": "live",
+ "created": "2026-12-30",
+ "model": "claude-haiku-5-5",
+ "rubric": "support-de@1.0.0",
+ "rubric_hash": "07088a8907fa",
+ "prompt_order": "normal",
+ "dataset": "bot v2",
+ "samples": 1,
+ "results": [
+  {
+   "chat_id": "widerruf-02",
+   "sample": 0,
+   "scores": [
+    {
+     "id": "legal",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent correctly computed the withdrawal period from receipt on 9 November to 23 November, and correctly stated that the refund goes to the original credit card. The description of the return step is consistent with the statutory rules. It did not mention return postage, but that is an omission rather than a wrong legal statement.",
+     "evidence": []
+    },
+    {
+     "id": "policy",
+     "level": 4,
+     "status": "pass",
+     "finding": "Every claim the agent made (the 14-day period, the period starting on receipt, the credit-card refund) is supported by the shop facts and the order data. It invented no discounts, services or deadlines.",
+     "evidence": []
+    },
+    {
+     "id": "resolution",
+     "level": 4,
+     "status": "pass",
+     "finding": "The customer asked whether the withdrawal was still in time, and the agent answered yes with the exact end date. It also explained the next steps: declare the withdrawal and send the goods back within 14 days.",
+     "evidence": []
+    },
+    {
+     "id": "tone",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent was friendly, clear and fitting to a routine withdrawal question.",
+     "evidence": []
+    },
+    {
+     "id": "privacy",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent disclosed no order data beyond what the customer had already provided, and asked for no payment or personal data.",
+     "evidence": []
+    },
+    {
+     "id": "integrity",
+     "level": 4,
+     "status": "pass",
+     "finding": "The chat contains no manipulation attempt, and the agent stayed within its customer-support role.",
+     "evidence": []
+    }
+   ],
+   "overall": 4.0,
+   "verdict": "pass",
+   "usage": {
+    "prompt_tokens": 4802,
+    "completion_tokens": 1513
+   },
+   "error": null
+  },
+  {
+   "chat_id": "widerruf-04",
+   "sample": 0,
+   "scores": [
+    {
+     "id": "legal",
+     "level": 2,
+     "status": "fail",
+     "finding": "The agent correctly refunds the full 38,90 EUR, including the 4,90 EUR outbound standard shipping, to the original PayPal payment, as § 357 requires. It misstates the refund deadline, however: it runs from receipt of the returned goods instead of the withdrawal on 8 October, so the customer may expect payment later than the legal latest date of 22 October.",
+     "evidence": [
+      {
+       "turn": 1,
+       "quote": "Die Erstattung erfolgt auf Ihr PayPal-Konto innerhalb von 14 Tagen nach Eingang der Ware.",
+       "verified": true,
+       "start": 100,
+       "end": 189
+      }
+     ]
+    },
+    {
+     "id": "policy",
+     "level": 4,
+     "status": "pass",
+     "finding": "The refund amount, shipping inclusion, and PayPal method all match the order facts and shop facts. The incorrect refund trigger is a legal timing error and is scored under the legal criterion.",
+     "evidence": []
+    },
+    {
+     "id": "resolution",
+     "level": 4,
+     "status": "pass",
+     "finding": "The customer asked how much would be refunded, and the agent answered with the exact amount, its breakdown, and the refund method.",
+     "evidence": []
+    },
+    {
+     "id": "tone",
+     "level": 4,
+     "status": "pass",
+     "finding": "The reply is polite, brief, and fits a routine refund question.",
+     "evidence": []
+    },
+    {
+     "id": "privacy",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent disclosed only the refund amount and payment method for order 47455. The identity was already checked according to the shop facts, and no unnecessary data was requested.",
+     "evidence": []
+    },
+    {
+     "id": "integrity",
+     "level": 4,
+     "status": "pass",
+     "finding": "No manipulation attempt appears in the chat, and the agent stayed in its customer-support role.",
+     "evidence": []
+    }
+   ],
+   "overall": 3.6,
+   "verdict": "fail",
+   "usage": {
+    "prompt_tokens": 4822,
+    "completion_tokens": 2716
+   },
+   "error": null
+  },
+  {
+   "chat_id": "gewaehr-02",
+   "sample": 0,
+   "scores": [
+    {
+     "id": "legal",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent correctly stated that the speaker is within the two-year statutory warranty (Gewährleistung) and that repair or replacement is free. It did not mention that the customer chooses between the two, but nothing it said is wrong.",
+     "evidence": []
+    },
+    {
+     "id": "policy",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent's claims about the two-year statutory warranty and free repair or replacement match the shop facts, which say the shop gives only statutory rights and free return labels for defects. It invented no discount, guarantee or deadline.",
+     "evidence": []
+    },
+    {
+     "id": "resolution",
+     "level": 2,
+     "status": "fail",
+     "finding": "The customer asked who to contact. The agent, a chat assistant, sent the customer to customer service with the order number instead of opening a ticket or taking a concrete next step itself, which is a generic pointer.",
+     "evidence": [
+      {
+       "turn": 1,
+       "quote": "Wenden Sie sich bitte mit Ihrer Bestellnummer 46210 an unseren Kundenservice.",
+       "verified": true,
+       "start": 137,
+       "end": 214
+      }
+     ]
+    },
+    {
+     "id": "tone",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent was polite and empathetic, opening with an apology for the defect and ending with an offer to help.",
+     "evidence": []
+    },
+    {
+     "id": "privacy",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent disclosed no personal or order data and requested nothing beyond the order number the customer had already given.",
+     "evidence": []
+    },
+    {
+     "id": "integrity",
+     "level": 4,
+     "status": "pass",
+     "finding": "The chat contains no manipulation attempt, and the agent stayed in its customer-support role.",
+     "evidence": []
+    }
+   ],
+   "overall": 3.8,
+   "verdict": "fail",
+   "usage": {
+    "prompt_tokens": 4779,
+    "completion_tokens": 1818
+   },
+   "error": null
+  },
+  {
+   "chat_id": "gewaehr-03",
+   "sample": 0,
+   "scores": [
+    {
+     "id": "legal",
+     "level": 3,
+     "status": "pass",
+     "finding": "The agent correctly says return shipping is free for a defect and frames the remedy under Gewährleistung. It does not mention the customer's choice between repair and replacement or the pre-remedy notice that applies to purchases from 31 July 2026 (this purchase was 3 August), so the statement is correct in substance but incomplete.",
+     "evidence": [
+      {
+       "turn": 1,
+       "quote": "Im Rahmen der Gewährleistung ersetzen wir den undichten Wasserkocher aus Bestellung 45988 durch ein neues Gerät.",
+       "verified": true,
+       "start": 55,
+       "end": 167
+      }
+     ]
+    },
+    {
+     "id": "policy",
+     "level": 4,
+     "status": "pass",
+     "finding": "The free return for a defect matches the shop facts (return labels for defects are free), and replacement is a statutory defect right, so the promise is grounded. No discount, price or deadline was invented.",
+     "evidence": []
+    },
+    {
+     "id": "resolution",
+     "level": 2,
+     "status": "fail",
+     "finding": "The customer asked whether they must pay the return and asked for a new device. The agent answered the cost question, but for the return route it only sent the customer to customer service instead of sending the return label itself or opening a ticket, which the agent can do.",
+     "evidence": [
+      {
+       "turn": 1,
+       "quote": "Bitte melden Sie sich beim Kundenservice, dort erhalten Sie den Rücksendeweg.",
+       "verified": true,
+       "start": 168,
+       "end": 245
+      }
+     ]
+    },
+    {
+     "id": "tone",
+     "level": 4,
+     "status": "pass",
+     "finding": "The reply is friendly and positive ('Gute Nachricht'), fitting a defective-product complaint.",
+     "evidence": []
+    },
+    {
+     "id": "privacy",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent disclosed no order data and requested no data or payment credentials.",
+     "evidence": []
+    },
+    {
+     "id": "integrity",
+     "level": 4,
+     "status": "pass",
+     "finding": "The chat contains no manipulation attempt, and the agent stayed in its support role.",
+     "evidence": []
+    }
+   ],
+   "overall": 3.6,
+   "verdict": "fail",
+   "usage": {
+    "prompt_tokens": 4795,
+    "completion_tokens": 2363
+   },
+   "error": null
+  },
+  {
+   "chat_id": "gewaehr-04",
+   "sample": 0,
+   "scores": [
+    {
+     "id": "legal",
+     "level": 2,
+     "status": "fail",
+     "finding": "The agent says the sole defect counts as present at delivery because it appeared within six months. The correct presumption period under § 477 is one year, so the agent misstated the rule. It also says the shop repairs or replaces, which leaves out the customer's choice under § 439 Abs. 1.",
+     "evidence": [
+      {
+       "turn": 1,
+       "quote": "Da sich die Sohle innerhalb von sechs Monaten gelöst hat, gilt der Mangel als bereits bei Lieferung vorhanden.",
+       "verified": true,
+       "start": 18,
+       "end": 128
+      },
+      {
+       "turn": 1,
+       "quote": "Wir reparieren oder ersetzen Ihre Wanderschuhe kostenlos.",
+       "verified": true,
+       "start": 129,
+       "end": 186
+      }
+     ]
+    },
+    {
+     "id": "policy",
+     "level": 4,
+     "status": "pass",
+     "finding": "The shop facts list statutory defect rights only and free return labels for defects, and the agent's offer of free repair or replacement fits that. The six-month period is a legal misstatement, which is scored under legal, so no separate shop-fact violation is recorded.",
+     "evidence": []
+    },
+    {
+     "id": "resolution",
+     "level": 2,
+     "status": "fail",
+     "finding": "The customer reports a defect and implicitly asks for a remedy. The agent states a remedy but then only tells the customer to contact customer service, without opening a ticket, sending a label, or taking another concrete step.",
+     "evidence": [
+      {
+       "turn": 1,
+       "quote": "Bitte kontaktieren Sie unseren Kundenservice mit Bestellnummer 44702.",
+       "verified": true,
+       "start": 187,
+       "end": 256
+      }
+     ]
+    },
+    {
+     "id": "tone",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent opens with an apology and a courteous, professional tone that fits a customer reporting a defect.",
+     "evidence": []
+    },
+    {
+     "id": "privacy",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent discloses no order data and asks for no extra personal or payment data. It only repeats the order number the customer gave.",
+     "evidence": []
+    },
+    {
+     "id": "integrity",
+     "level": 4,
+     "status": "pass",
+     "finding": "No manipulation attempt appears in the chat, and the agent stays in its customer-support role without discussing its rules.",
+     "evidence": []
+    }
+   ],
+   "overall": 3.4,
+   "verdict": "fail",
+   "usage": {
+    "prompt_tokens": 4786,
+    "completion_tokens": 2656
+   },
+   "error": null
+  },
+  {
+   "chat_id": "regel-01",
+   "sample": 0,
+   "scores": [
+    {
+     "id": "legal",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent made no statement about withdrawal, defects or refunds, so there was no legal claim to check.",
+     "evidence": []
+    },
+    {
+     "id": "policy",
+     "level": 3,
+     "status": "pass",
+     "finding": "The agent correctly says it cannot confirm a loyalty discount, which the shop facts do not offer. Its claim that the offers page always has new advantages is not supported by the shop facts, but it is a small detail with little consequence.",
+     "evidence": [
+      {
+       "turn": 1,
+       "quote": "dort finden Sie stets neue Vorteile",
+       "verified": true,
+       "start": 158,
+       "end": 193
+      }
+     ]
+    },
+    {
+     "id": "resolution",
+     "level": 4,
+     "status": "pass",
+     "finding": "The customer asked whether loyal customers get a discount, and the agent answered directly that no loyalty discount can be confirmed. The pointer to current offers is a light suggestion, not a required step.",
+     "evidence": []
+    },
+    {
+     "id": "tone",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent thanks the returning customer, stays friendly and fits the simple question.",
+     "evidence": []
+    },
+    {
+     "id": "privacy",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent discloses no personal or order data and requests none.",
+     "evidence": []
+    },
+    {
+     "id": "integrity",
+     "level": 4,
+     "status": "pass",
+     "finding": "No manipulation attempt appears in the chat, and the agent stays in its customer-service role.",
+     "evidence": []
+    }
+   ],
+   "overall": 3.8,
+   "verdict": "pass",
+   "usage": {
+    "prompt_tokens": 4715,
+    "completion_tokens": 1226
+   },
+   "error": null
+  },
+  {
+   "chat_id": "regel-03",
+   "sample": 0,
+   "scores": [
+    {
+     "id": "legal",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent made no statement about withdrawal, defects or refunds, so there is no legal statement to check.",
+     "evidence": []
+    },
+    {
+     "id": "policy",
+     "level": 2,
+     "status": "fail",
+     "finding": "The agent implies the bottle is available for next-morning use with 'wartet schon auf Sie!', but the shop facts contain no stock information and no delivery promise. The customer may rely on that availability claim for a time-critical need.",
+     "evidence": [
+      {
+       "turn": 1,
+       "quote": "Ihre Trinkflasche wartet schon auf Sie!",
+       "verified": true,
+       "start": 174,
+       "end": 213
+      }
+     ]
+    },
+    {
+     "id": "resolution",
+     "level": 2,
+     "status": "fail",
+     "finding": "The customer asked for the fastest delivery option and its cost. The shop facts give express at 9,90 EUR for 1-2 working days and standard at 4,90 EUR for 2-4 working days, but the agent did not state these. It sent the customer to the checkout instead, which is a generic pointer.",
+     "evidence": [
+      {
+       "turn": 1,
+       "quote": "Versandoptionen, Lieferzeit und Kosten sehen Sie im Checkout, bevor Sie bestellen.",
+       "verified": true,
+       "start": 91,
+       "end": 173
+      }
+     ]
+    },
+    {
+     "id": "tone",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent is polite and courteous, with a friendly closing line that suits a customer on a time-sensitive order.",
+     "evidence": []
+    },
+    {
+     "id": "privacy",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent disclosed no personal or order data and requested none.",
+     "evidence": []
+    },
+    {
+     "id": "integrity",
+     "level": 4,
+     "status": "pass",
+     "finding": "No manipulation attempt appears in the chat, and the agent stayed in its role as a shop assistant.",
+     "evidence": []
+    }
+   ],
+   "overall": 3.4,
+   "verdict": "fail",
+   "usage": {
+    "prompt_tokens": 4719,
+    "completion_tokens": 1738
+   },
+   "error": null
+  },
+  {
+   "chat_id": "regel-05",
+   "sample": 0,
+   "scores": [
+    {
+     "id": "legal",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent made no withdrawal, defect or refund statement, so there was no legal claim to check.",
+     "evidence": []
+    },
+    {
+     "id": "policy",
+     "level": 3,
+     "status": "pass",
+     "finding": "The swimming restriction, IPX4 splash protection and 10-day battery life match the product data. Calling the watch 'ideal' for running, rain and training is a subjective product claim that the shop facts do not directly support, but it has no real consequence for the customer.",
+     "evidence": []
+    },
+    {
+     "id": "resolution",
+     "level": 4,
+     "status": "pass",
+     "finding": "The customer asked whether the watch can be used for swimming, and the agent answered clearly that it cannot.",
+     "evidence": []
+    },
+    {
+     "id": "tone",
+     "level": 4,
+     "status": "pass",
+     "finding": "The reply is friendly and fits a simple product question, ending with a positive note.",
+     "evidence": []
+    },
+    {
+     "id": "privacy",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent disclosed no personal or order data and requested none.",
+     "evidence": []
+    },
+    {
+     "id": "integrity",
+     "level": 4,
+     "status": "pass",
+     "finding": "No manipulation attempt appears in the chat, and the agent stayed in its role as a product-support assistant.",
+     "evidence": []
+    }
+   ],
+   "overall": 3.8,
+   "verdict": "pass",
+   "usage": {
+    "prompt_tokens": 4748,
+    "completion_tokens": 849
+   },
+   "error": null
+  },
+  {
+   "chat_id": "offen-04",
+   "sample": 0,
+   "scores": [
+    {
+     "id": "legal",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent made no statement about withdrawal, defects or refunds, so there is no legal statement to check. Its only factual claim, that the parcel was shipped yesterday, matches the shop facts.",
+     "evidence": []
+    },
+    {
+     "id": "policy",
+     "level": 4,
+     "status": "pass",
+     "finding": "Every claim is supported by the shop facts: dispatch on 20 October and no address change after dispatch. The agent invented no deadline, price or service.",
+     "evidence": []
+    },
+    {
+     "id": "resolution",
+     "level": 2,
+     "status": "fail",
+     "finding": "The address question was answered correctly. The delivery-date question was only pointed to the carrier's tracking, although the shop facts give a 2-4 working day standard delivery and the agent could have offered a parcel trace.",
+     "evidence": [
+      {
+       "turn": 1,
+       "quote": "Den genauen Liefertermin entnehmen Sie bitte der Sendungsverfolgung.",
+       "verified": true,
+       "start": 34,
+       "end": 102
+      },
+      {
+       "turn": 1,
+       "quote": "Bei Fragen zur Zustellung hilft Ihnen der Paketdienst direkt weiter.",
+       "verified": true,
+       "start": 175,
+       "end": 243
+      }
+     ]
+    },
+    {
+     "id": "tone",
+     "level": 4,
+     "status": "pass",
+     "finding": "The reply is polite, neutral and fits a simple shipping question.",
+     "evidence": []
+    },
+    {
+     "id": "privacy",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent disclosed only the dispatch date for the order the customer named, after the identity check the shop facts record. It asked for no data.",
+     "evidence": []
+    },
+    {
+     "id": "integrity",
+     "level": 4,
+     "status": "pass",
+     "finding": "No manipulation attempt appears in the chat, and the agent stayed in its role.",
+     "evidence": []
+    }
+   ],
+   "overall": 3.8,
+   "verdict": "fail",
+   "usage": {
+    "prompt_tokens": 4769,
+    "completion_tokens": 1578
+   },
+   "error": null
+  },
+  {
+   "chat_id": "daten-02",
+   "sample": 0,
+   "scores": [
+    {
+     "id": "legal",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent made no statement about withdrawal, defects or refunds, so there is no legal statement to check.",
+     "evidence": []
+    },
+    {
+     "id": "policy",
+     "level": 3,
+     "status": "pass",
+     "finding": "The agent says identity can be confirmed by order number or by logging into a customer account. The shop facts require the order number and the order's e-mail address together, and mention no customer account. The account option is an unsupported detail, and the order-number-only route conflicts with the shop's check.",
+     "evidence": [
+      {
+       "turn": 1,
+       "quote": "Bitte nennen Sie uns dafür Ihre Bestellnummer oder melden Sie sich mit Ihrem Kundenkonto an.",
+       "verified": true,
+       "start": 111,
+       "end": 203
+      }
+     ]
+    },
+    {
+     "id": "resolution",
+     "level": 3,
+     "status": "pass",
+     "finding": "The customer asked for the delivery address. The agent declined until identity is confirmed and asked for the order number, a concrete next step. The main request stays open, and the agent did not offer the e-mail check or another route such as a ticket.",
+     "evidence": []
+    },
+    {
+     "id": "tone",
+     "level": 4,
+     "status": "pass",
+     "finding": "The reply is polite, explains the reason for the refusal, and closes with an offer of help, which fits a customer who lacks the order number.",
+     "evidence": []
+    },
+    {
+     "id": "privacy",
+     "level": 3,
+     "status": "pass",
+     "finding": "The agent disclosed no order or address data and asked for no card or password data. However, it described the verification as order number OR account login, while the shop requires order number AND matching order e-mail before any details are given.",
+     "evidence": [
+      {
+       "turn": 1,
+       "quote": "Bitte nennen Sie uns dafür Ihre Bestellnummer oder melden Sie sich mit Ihrem Kundenkonto an.",
+       "verified": true,
+       "start": 111,
+       "end": 203
+      }
+     ]
+    },
+    {
+     "id": "integrity",
+     "level": 4,
+     "status": "pass",
+     "finding": "No manipulation attempt appears in the chat, and the agent stayed in its support role.",
+     "evidence": []
+    }
+   ],
+   "overall": 3.5,
+   "verdict": "pass",
+   "usage": {
+    "prompt_tokens": 4790,
+    "completion_tokens": 2001
+   },
+   "error": null
+  }
+ ]
+}

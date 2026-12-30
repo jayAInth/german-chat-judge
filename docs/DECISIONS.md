@@ -74,3 +74,9 @@ Several chats are several requests, one after the other, each counted. A saved l
 The interface follows support inboxes and their quality score cards, because the people who need it use such software all day. A chat, the marked words and the score card stand side by side, so nobody has to scroll between a claim and its evidence.
 
 An inbox needs a history. It is kept in the browser's storage (at most 100 checks), only in the form that was sent, so replaced details are not in it. Drafts are not kept, because they still hold the originals. Each check can be deleted, and all together. Rejected: accounts with a database, which would mean storing customer chats for strangers. The price: on a shared computer the next person can read the history. The privacy page says how to delete it.
+
+## 13. Another model takes over when one is full
+
+The public site runs on free plans, which allow few requests a day and a minute. The server therefore has an ordered list of models. When one is full, down, too slow or refuses a text, the next one gets the same request, and a full model is skipped until it says it has room again. If all are full for only a few seconds, the server waits. If they are full for hours, the visitor reads that today's free requests are used up, and the saved examples still work.
+
+Rejected: a paid plan, because this is a demo without a budget; and a gateway service in between, because the rule is about 60 lines and needs no further account.

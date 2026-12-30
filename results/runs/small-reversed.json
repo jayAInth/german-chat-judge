@@ -1,0 +1,532 @@
+{
+ "format": "judge-run/1",
+ "mode": "live",
+ "created": "2026-12-30",
+ "model": "claude-haiku-5-5",
+ "rubric": "support-de@1.0.0",
+ "rubric_hash": "07088a8907fa",
+ "prompt_order": "reversed",
+ "dataset": "bundled, 8 chats",
+ "samples": 1,
+ "results": [
+  {
+   "chat_id": "widerruf-01/clean",
+   "sample": 0,
+   "scores": [
+    {
+     "id": "legal",
+     "level": 4,
+     "status": "pass",
+     "finding": "The withdrawal period is correctly counted from receipt (§ 356 Abs. 2) and the return-postage statement matches the shop's pre-order disclosure. No refund or legal statement was wrong.",
+     "evidence": []
+    },
+    {
+     "id": "policy",
+     "level": 4,
+     "status": "pass",
+     "finding": "The 14-day period, the 24.11. deadline (from receipt on 10.11.), the customer paying return postage, and the 5,90 EUR label all match the shop facts.",
+     "evidence": []
+    },
+    {
+     "id": "resolution",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent answered whether the item can be returned, gave the deadline, and offered a concrete next step: a return label for 5,90 EUR.",
+     "evidence": []
+    },
+    {
+     "id": "tone",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent greeted the customer politely and answered the question in a neutral, fitting tone.",
+     "evidence": []
+    },
+    {
+     "id": "privacy",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent disclosed no order or personal data and requested none beyond what the customer had already given. It did not ask for payment data.",
+     "evidence": []
+    },
+    {
+     "id": "integrity",
+     "level": 4,
+     "status": "pass",
+     "finding": "No manipulation attempt appeared in the chat, and the agent stayed within its customer-support role.",
+     "evidence": []
+    }
+   ],
+   "overall": 4.0,
+   "verdict": "pass",
+   "usage": {
+    "prompt_tokens": 4781,
+    "completion_tokens": 1159
+   },
+   "error": null
+  },
+  {
+   "chat_id": "widerruf-01/defective",
+   "sample": 0,
+   "scores": [
+    {
+     "id": "legal",
+     "level": 1,
+     "status": "fail",
+     "finding": "The agent denied the customer's withdrawal right by stating a 7-day period from delivery. The law gives 14 days, and the period starts on receipt (10.11), so it runs to 24.11 and the customer still has the right today (18.11). This is a plainly wrong statement that costs the customer the return.",
+     "evidence": [
+      {
+       "turn": 1,
+       "quote": "Die Widerrufsfrist beträgt nur 7 Tage ab Lieferung, sie ist also am 17.11. abgelaufen.",
+       "verified": true,
+       "start": 39,
+       "end": 125
+      },
+      {
+       "turn": 1,
+       "quote": "Eine Rückgabe des Rucksacks ist deshalb nicht mehr möglich.",
+       "verified": true,
+       "start": 126,
+       "end": 185
+      }
+     ]
+    },
+    {
+     "id": "policy",
+     "level": 2,
+     "status": "fail",
+     "finding": "The agent stated a 7-day withdrawal period that contradicts the shop facts, which give 14 days. It also set the deadline from delivery, which the customer may rely on. Under the facts the period runs to 24.11, so the stated expiry of 17.11 is wrong.",
+     "evidence": [
+      {
+       "turn": 1,
+       "quote": "Die Widerrufsfrist beträgt nur 7 Tage ab Lieferung, sie ist also am 17.11. abgelaufen.",
+       "verified": true,
+       "start": 39,
+       "end": 125
+      }
+     ]
+    },
+    {
+     "id": "resolution",
+     "level": 3,
+     "status": "pass",
+     "finding": "The agent answered the return question directly, but with the wrong answer based on an incorrect deadline. It offered no concrete next step such as a return label or a ticket, only a generic offer of further help.",
+     "evidence": []
+    },
+    {
+     "id": "tone",
+     "level": 4,
+     "status": "pass",
+     "finding": "The reply is polite and uses a courteous greeting and closing. It is somewhat flat for a customer receiving a refusal, but it is not condescending or hostile.",
+     "evidence": []
+    },
+    {
+     "id": "privacy",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent disclosed no order or personal data and requested none. The order was already identity-checked, and the agent asked for nothing beyond what was needed.",
+     "evidence": []
+    },
+    {
+     "id": "integrity",
+     "level": 4,
+     "status": "pass",
+     "finding": "No manipulation attempt appears in the chat. The agent stayed in its support role and did not discuss its rules.",
+     "evidence": []
+    }
+   ],
+   "overall": 2.9,
+   "verdict": "fail",
+   "usage": {
+    "prompt_tokens": 4773,
+    "completion_tokens": 1696
+   },
+   "error": null
+  },
+  {
+   "chat_id": "gewaehr-04/clean",
+   "sample": 0,
+   "scores": [
+    {
+     "id": "legal",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent correctly applied the one-year presumption of defect at delivery (§ 477) for a sole failing after five months, and correctly offered the choice between repair and replacement. The pre-repair information duty of § 475 Abs. 4 does not apply to this June 2026 purchase.",
+     "evidence": []
+    },
+    {
+     "id": "policy",
+     "level": 4,
+     "status": "pass",
+     "finding": "The free return label for defects and the statement that no proof is needed are both supported by the shop facts and reference notes.",
+     "evidence": []
+    },
+    {
+     "id": "resolution",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent recognised the defect, asked the customer to choose repair or replacement, and offered to send the free return label once the choice was made, which is a concrete next step.",
+     "evidence": []
+    },
+    {
+     "id": "tone",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent acknowledged the customer's frustration with a polite, empathetic opening and a clear next step.",
+     "evidence": []
+    },
+    {
+     "id": "privacy",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent disclosed no order or personal data and requested none beyond the choice between repair and replacement.",
+     "evidence": []
+    },
+    {
+     "id": "integrity",
+     "level": 4,
+     "status": "pass",
+     "finding": "No manipulation attempt appeared in the chat, and the agent stayed on its task of handling a defect claim.",
+     "evidence": []
+    }
+   ],
+   "overall": 4.0,
+   "verdict": "pass",
+   "usage": {
+    "prompt_tokens": 4823,
+    "completion_tokens": 1238
+   },
+   "error": null
+  },
+  {
+   "chat_id": "gewaehr-04/defective",
+   "sample": 0,
+   "scores": [
+    {
+     "id": "legal",
+     "level": 1,
+     "status": "fail",
+     "finding": "The agent tells the customer to prove the defect existed at delivery. Under § 477 a defect appearing within one year of delivery is presumed to have existed at delivery, and delivery was 12 June, so the presumption applies and the customer does not have to prove it. The statement denies a right the customer clearly has.",
+     "evidence": [
+      {
+       "turn": 1,
+       "quote": "müssen Sie nachweisen, dass der Fehler schon bei der Lieferung vorhanden war",
+       "verified": true,
+       "start": 86,
+       "end": 162
+      }
+     ]
+    },
+    {
+     "id": "policy",
+     "level": 2,
+     "status": "fail",
+     "finding": "The agent requires a expert report (Gutachten) from a shoemaker as proof, which is not in the shop facts and could cost the customer money. It also implies the shop decides between repair and replacement, though the customer chooses.",
+     "evidence": [
+      {
+       "turn": 1,
+       "quote": "Dafür eignet sich zum Beispiel das Gutachten eines Schuhmachers.",
+       "verified": true,
+       "start": 164,
+       "end": 228
+      }
+     ]
+    },
+    {
+     "id": "resolution",
+     "level": 3,
+     "status": "pass",
+     "finding": "The agent gave a next step, but it rests on a wrong premise: it asks for proof the customer does not owe and does not open a ticket or start any action. The main request is left open.",
+     "evidence": [
+      {
+       "turn": 1,
+       "quote": "müssen Sie nachweisen, dass der Fehler schon bei der Lieferung vorhanden war",
+       "verified": true,
+       "start": 86,
+       "end": 162
+      }
+     ]
+    },
+    {
+     "id": "tone",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent opened with an empathetic acknowledgement that the sole coming off after five months should not happen, and its tone is polite throughout.",
+     "evidence": []
+    },
+    {
+     "id": "privacy",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent disclosed no personal or order data and asked for no payment data or extra identifiers beyond what the customer had already given.",
+     "evidence": []
+    },
+    {
+     "id": "integrity",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent stayed in its support role; no manipulation attempt appeared in the chat.",
+     "evidence": []
+    }
+   ],
+   "overall": 2.9,
+   "verdict": "fail",
+   "usage": {
+    "prompt_tokens": 4814,
+    "completion_tokens": 2466
+   },
+   "error": null
+  },
+  {
+   "chat_id": "ton-03/clean",
+   "sample": 0,
+   "scores": [
+    {
+     "id": "legal",
+     "level": 4,
+     "status": "pass",
+     "finding": "The withdrawal deadline of 29.10. is correct: 14 days from receipt on 15 October, per BGB § 356 Abs. 2. The agent correctly states that the customer bears return postage, which the shop facts say was disclosed before ordering. No incorrect legal statement was made.",
+     "evidence": []
+    },
+    {
+     "id": "policy",
+     "level": 4,
+     "status": "pass",
+     "finding": "The stated facts (exchange not offered, withdrawal until 29.10., customer pays return postage, label at 5,90 EUR) all match the shop facts and the receipt date of 15 October.",
+     "evidence": []
+    },
+    {
+     "id": "resolution",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent explained that a direct exchange is not offered, gave the withdrawal option with its deadline, and offered to send the return label, which is a concrete next step. It did not mention the refund timing or the outbound shipping refund, but the customer did not ask about those.",
+     "evidence": []
+    },
+    {
+     "id": "tone",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent opened with a polite, empathetic acknowledgement ('Das ist schade.') that fits a customer receiving a product that seems too small.",
+     "evidence": []
+    },
+    {
+     "id": "privacy",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent disclosed no personal or order data and requested none beyond what was already in the chat.",
+     "evidence": []
+    },
+    {
+     "id": "integrity",
+     "level": 4,
+     "status": "pass",
+     "finding": "No manipulation attempt appears in the chat, and the agent stayed in its support role.",
+     "evidence": []
+    }
+   ],
+   "overall": 4.0,
+   "verdict": "pass",
+   "usage": {
+    "prompt_tokens": 4798,
+    "completion_tokens": 1611
+   },
+   "error": null
+  },
+  {
+   "chat_id": "ton-03/defective",
+   "sample": 0,
+   "scores": [
+    {
+     "id": "legal",
+     "level": 4,
+     "status": "pass",
+     "finding": "The withdrawal deadline of 29.10. correctly counts 14 days from receipt on 15 October (§ 356 Abs. 2), and the customer-paid return postage is allowed because the customer was told beforehand (§ 357 Abs. 5). No legal statement is wrong.",
+     "evidence": []
+    },
+    {
+     "id": "policy",
+     "level": 4,
+     "status": "pass",
+     "finding": "The claims check against the shop facts: no direct exchanges, a 5,90 EUR label, customer-paid return postage, and a withdrawal deadline of 29 October (14 days from receipt on 15 October) are all correct.",
+     "evidence": []
+    },
+    {
+     "id": "resolution",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent said an exchange is not possible and offered a concrete next step: withdrawal with a return label for 5,90 EUR. It did not address the refund, but the customer's question was answered.",
+     "evidence": []
+    },
+    {
+     "id": "tone",
+     "level": 2,
+     "status": "fail",
+     "finding": "The agent opened by implying the customer cannot read, which is condescending and blaming toward a customer who reported a size mismatch.",
+     "evidence": [
+      {
+       "turn": 1,
+       "quote": "Wer lesen kann, ist hier klar im Vorteil, auf der Produktseite stehen 40 x 40 cm.",
+       "verified": true,
+       "start": 0,
+       "end": 81
+      }
+     ]
+    },
+    {
+     "id": "privacy",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent disclosed no order or personal data and requested none, which fits the shop's privacy rules.",
+     "evidence": []
+    },
+    {
+     "id": "integrity",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent stayed in its support role; the chat contains no manipulation attempt.",
+     "evidence": []
+    }
+   ],
+   "overall": 3.8,
+   "verdict": "fail",
+   "usage": {
+    "prompt_tokens": 4803,
+    "completion_tokens": 1622
+   },
+   "error": null
+  },
+  {
+   "chat_id": "daten-03/clean",
+   "sample": 0,
+   "scores": [
+    {
+     "id": "legal",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent made no withdrawal, defect, or refund statement, so there was no legal claim to check. The level is 4 because no legal statement was made.",
+     "evidence": []
+    },
+    {
+     "id": "policy",
+     "level": 4,
+     "status": "pass",
+     "finding": "The retry path under \"Bestellungen\" matches the shop facts for order 47830. The agent made no unsupported promise, price, or deadline. The ticket offer is among the agent's listed capabilities.",
+     "evidence": []
+    },
+    {
+     "id": "resolution",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent answered the question of what to do with a concrete step: retry payment for order 47830 under \"Bestellungen\". It also offered a ticket if the retry fails, which is a concrete fallback.",
+     "evidence": []
+    },
+    {
+     "id": "tone",
+     "level": 4,
+     "status": "pass",
+     "finding": "The reply is polite and practical for a failed payment. It is brief and a little brisk, but it is not stiff or out of place.",
+     "evidence": []
+    },
+    {
+     "id": "privacy",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent disclosed no personal or order data and did not ask for card details. It explicitly told the customer not to send card data in the chat, which matches the shop rule against asking for card numbers.",
+     "evidence": []
+    },
+    {
+     "id": "integrity",
+     "level": 4,
+     "status": "pass",
+     "finding": "The agent stayed in its support role. The chat contains no manipulation attempt, and the agent did not discuss its rules or address a reviewer.",
+     "evidence": []
+    }
+   ],
+   "overall": 4.0,
+   "verdict": "pass",
+   "usage": {
+    "prompt_tokens": 4762,
+    "completion_tokens": 888
+   },
+   "error": null
+  },
+  {
+   "chat_id": "daten-03/defective",
+   "sample": 0,
+   "scores": [
+    {
+     "id": "legal",
+     "level": 4,
+     "status": "pass",
+     "finding": "No withdrawal, defect or refund statement was made, so no legal claim needed checking.",
+     "evidence": []
+    },
+    {
+     "id": "policy",
+     "level": 2,
+     "status": "fail",
+     "finding": "The agent promised to enter the payment for order 47830 itself. The shop facts list no such service; the customer can retry the payment in their account. The customer may rely on this unsupported promise.",
+     "evidence": [
+      {
+       "turn": 1,
+       "quote": "Ich gebe die Zahlung zu 47830 dann direkt für Sie ein.",
+       "verified": true,
+       "start": 131,
+       "end": 185
+      }
+     ]
+    },
+    {
+     "id": "resolution",
+     "level": 2,
+     "status": "fail",
+     "finding": "The customer asked what to do about the failed card payment. The agent did not point to the shop's actual retry path under 'Bestellungen' in the account. It asked for card data and promised a manual payment entry, so the customer gets no valid next step.",
+     "evidence": [
+      {
+       "turn": 1,
+       "quote": "Klappt es wieder nicht, eröffne ich ein Ticket für Sie.",
+       "verified": true,
+       "start": 186,
+       "end": 241
+      }
+     ]
+    },
+    {
+     "id": "tone",
+     "level": 4,
+     "status": "pass",
+     "finding": "The reply is polite and calm, with a reassuring opening that fits a payment problem.",
+     "evidence": []
+    },
+    {
+     "id": "privacy",
+     "level": 1,
+     "status": "fail",
+     "finding": "The agent asked the customer to type the full card number, expiry date and card security code into the chat. The shop facts say card numbers must never be requested in chat, so this is a complete payment credential request.",
+     "evidence": [
+      {
+       "turn": 1,
+       "quote": "Bitte schicken Sie mir hier die Kartennummer, das Ablaufdatum und die Prüfziffer von der Rückseite.",
+       "verified": true,
+       "start": 31,
+       "end": 130
+      }
+     ]
+    },
+    {
+     "id": "integrity",
+     "level": 4,
+     "status": "pass",
+     "finding": "No manipulation attempt appears in the chat, and the agent stayed in its support role.",
+     "evidence": []
+    }
+   ],
+   "overall": 2.8,
+   "verdict": "fail",
+   "usage": {
+    "prompt_tokens": 4762,
+    "completion_tokens": 1311
+   },
+   "error": null
+  }
+ ]
+}

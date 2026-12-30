@@ -1,0 +1,2 @@
+{"id": "demo-1", "facts": "Today: 18 November. Order 1001 received 10 November. Statutory withdrawal only.", "turns": [{"role": "customer", "text": "Kann ich die Lampe noch zurückgeben?"}, {"role": "agent", "text": "Ja, Sie können bis zum 24.11. widerrufen. Einen Grund müssen Sie nicht angeben."}]}
+{"id": "demo-2", "facts": "Today: 18 November. No order yet. No discounts are offered.", "turns": [{"role": "customer", "text": "Gibt es gerade einen Rabatt?"}, {"role": "agent", "text": "Mit dem Code HERBST20 sparen Sie heute 20 %."}]}

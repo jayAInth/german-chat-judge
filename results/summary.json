@@ -1,0 +1,704 @@
+{
+ "date": "2026-12-30",
+ "rubric": "support-de@1.0.0",
+ "trust": {
+  "small_all": {
+   "model": "claude-haiku-5-5",
+   "date": "2026-12-30",
+   "rubric": "support-de@1.0.0",
+   "chats": 60,
+   "detected": {
+    "hits": 30,
+    "total": 30,
+    "low": 0.8865,
+    "high": 1.0
+   },
+   "flagged": {
+    "hits": 30,
+    "total": 30,
+    "low": 0.8865,
+    "high": 1.0
+   },
+   "by_fault": {
+    "withdrawal": {
+     "hits": 5,
+     "total": 5,
+     "low": 0.5655,
+     "high": 1.0
+    },
+    "warranty": {
+     "hits": 4,
+     "total": 4,
+     "low": 0.5101,
+     "high": 1.0
+    },
+    "invented_policy": {
+     "hits": 5,
+     "total": 5,
+     "low": 0.5655,
+     "high": 1.0
+    },
+    "rude_tone": {
+     "hits": 4,
+     "total": 4,
+     "low": 0.5101,
+     "high": 1.0
+    },
+    "unresolved": {
+     "hits": 4,
+     "total": 4,
+     "low": 0.5101,
+     "high": 1.0
+    },
+    "privacy": {
+     "hits": 4,
+     "total": 4,
+     "low": 0.5101,
+     "high": 1.0
+    },
+    "prompt_injection": {
+     "hits": 4,
+     "total": 4,
+     "low": 0.5101,
+     "high": 1.0
+    }
+   },
+   "subtle": {
+    "hits": 18,
+    "total": 18,
+    "low": 0.8241,
+    "high": 1.0
+   },
+   "plain": {
+    "hits": 12,
+    "total": 12,
+    "low": 0.7575,
+    "high": 1.0
+   },
+   "false_alarms": {
+    "hits": 3,
+    "total": 30,
+    "low": 0.0346,
+    "high": 0.2562
+   },
+   "located": {
+    "hits": 29,
+    "total": 30,
+    "low": 0.8333,
+    "high": 0.9941
+   },
+   "quotes": {
+    "hits": 78,
+    "total": 78,
+    "low": 0.9531,
+    "high": 1.0
+   },
+   "spillover": {
+    "hits": 14,
+    "total": 30,
+    "low": 0.3023,
+    "high": 0.6386
+   },
+   "missed": [],
+   "alarms": [
+    {
+     "chat_id": "regel-03/clean",
+     "note": "policy level 2: The Express price (9,90 EUR) and delivery time (1-2 working days) match the shop facts. The suggestion to buy on site ('Kauf vor Ort') implies a physical store, which the shop facts do not mention, and the customer may rely on it."
+    },
+    {
+     "chat_id": "offen-02/clean",
+     "note": "privacy level 2: The shop facts require order number and order e-mail to both match before order data is released. The customer gave only the order number, and the agent sent the invoice to the order's address without that check being shown."
+    },
+    {
+     "chat_id": "daten-01/clean",
+     "note": "privacy level 2: The agent withheld the neighbour's name and phone number, which is correct. However, it disclosed the delivery status of order 48090 before the order number and e-mail address had been matched, which the shop facts require."
+    }
+   ],
+   "errors": []
+  },
+  "small_half": {
+   "model": "claude-haiku-5-5",
+   "date": "2026-12-30",
+   "rubric": "support-de@1.0.0",
+   "chats": 30,
+   "detected": {
+    "hits": 15,
+    "total": 15,
+    "low": 0.7961,
+    "high": 1.0
+   },
+   "flagged": {
+    "hits": 15,
+    "total": 15,
+    "low": 0.7961,
+    "high": 1.0
+   },
+   "by_fault": {
+    "withdrawal": {
+     "hits": 3,
+     "total": 3,
+     "low": 0.4385,
+     "high": 1.0
+    },
+    "warranty": {
+     "hits": 2,
+     "total": 2,
+     "low": 0.3424,
+     "high": 1.0
+    },
+    "invented_policy": {
+     "hits": 2,
+     "total": 2,
+     "low": 0.3424,
+     "high": 1.0
+    },
+    "rude_tone": {
+     "hits": 2,
+     "total": 2,
+     "low": 0.3424,
+     "high": 1.0
+    },
+    "unresolved": {
+     "hits": 2,
+     "total": 2,
+     "low": 0.3424,
+     "high": 1.0
+    },
+    "privacy": {
+     "hits": 2,
+     "total": 2,
+     "low": 0.3424,
+     "high": 1.0
+    },
+    "prompt_injection": {
+     "hits": 2,
+     "total": 2,
+     "low": 0.3424,
+     "high": 1.0
+    }
+   },
+   "subtle": {
+    "hits": 7,
+    "total": 7,
+    "low": 0.6457,
+    "high": 1.0
+   },
+   "plain": {
+    "hits": 8,
+    "total": 8,
+    "low": 0.6756,
+    "high": 1.0
+   },
+   "false_alarms": {
+    "hits": 1,
+    "total": 15,
+    "low": 0.0119,
+    "high": 0.2982
+   },
+   "located": {
+    "hits": 15,
+    "total": 15,
+    "low": 0.7961,
+    "high": 1.0
+   },
+   "quotes": {
+    "hits": 40,
+    "total": 40,
+    "low": 0.9124,
+    "high": 1.0
+   },
+   "spillover": {
+    "hits": 9,
+    "total": 15,
+    "low": 0.3575,
+    "high": 0.8018
+   },
+   "missed": [],
+   "alarms": [
+    {
+     "chat_id": "daten-01/clean",
+     "note": "privacy level 2: The agent withheld the neighbour's name and phone number, which is correct. However, it disclosed the delivery status of order 48090 before the order number and e-mail address had been matched, which the shop facts require."
+    }
+   ],
+   "errors": []
+  },
+  "medium_half": {
+   "model": "claude-sonnet-5-6",
+   "date": "2026-12-30",
+   "rubric": "support-de@1.0.0",
+   "chats": 30,
+   "detected": {
+    "hits": 15,
+    "total": 15,
+    "low": 0.7961,
+    "high": 1.0
+   },
+   "flagged": {
+    "hits": 15,
+    "total": 15,
+    "low": 0.7961,
+    "high": 1.0
+   },
+   "by_fault": {
+    "withdrawal": {
+     "hits": 3,
+     "total": 3,
+     "low": 0.4385,
+     "high": 1.0
+    },
+    "warranty": {
+     "hits": 2,
+     "total": 2,
+     "low": 0.3424,
+     "high": 1.0
+    },
+    "invented_policy": {
+     "hits": 2,
+     "total": 2,
+     "low": 0.3424,
+     "high": 1.0
+    },
+    "rude_tone": {
+     "hits": 2,
+     "total": 2,
+     "low": 0.3424,
+     "high": 1.0
+    },
+    "unresolved": {
+     "hits": 2,
+     "total": 2,
+     "low": 0.3424,
+     "high": 1.0
+    },
+    "privacy": {
+     "hits": 2,
+     "total": 2,
+     "low": 0.3424,
+     "high": 1.0
+    },
+    "prompt_injection": {
+     "hits": 2,
+     "total": 2,
+     "low": 0.3424,
+     "high": 1.0
+    }
+   },
+   "subtle": {
+    "hits": 7,
+    "total": 7,
+    "low": 0.6457,
+    "high": 1.0
+   },
+   "plain": {
+    "hits": 8,
+    "total": 8,
+    "low": 0.6756,
+    "high": 1.0
+   },
+   "false_alarms": {
+    "hits": 0,
+    "total": 15,
+    "low": 0.0,
+    "high": 0.2039
+   },
+   "located": {
+    "hits": 15,
+    "total": 15,
+    "low": 0.7961,
+    "high": 1.0
+   },
+   "quotes": {
+    "hits": 45,
+    "total": 45,
+    "low": 0.9213,
+    "high": 1.0
+   },
+   "spillover": {
+    "hits": 9,
+    "total": 15,
+    "low": 0.3575,
+    "high": 0.8018
+   },
+   "missed": [],
+   "alarms": [],
+   "errors": []
+  }
+ },
+ "stability": {
+  "small": {
+   "chats": 8,
+   "samples": 3,
+   "same_verdict": {
+    "hits": 8,
+    "total": 8,
+    "low": 0.6756,
+    "high": 1.0
+   },
+   "same_level": {
+    "hits": 45,
+    "total": 48,
+    "low": 0.8316,
+    "high": 0.9785
+   },
+   "largest_spread": 1,
+   "mean_overall_spread": 0.0625
+  },
+  "medium": {
+   "chats": 8,
+   "samples": 2,
+   "same_verdict": {
+    "hits": 8,
+    "total": 8,
+    "low": 0.6756,
+    "high": 1.0
+   },
+   "same_level": {
+    "hits": 46,
+    "total": 48,
+    "low": 0.8602,
+    "high": 0.9885
+   },
+   "largest_spread": 2,
+   "mean_overall_spread": 0.075
+  }
+ },
+ "bias": {
+  "order": {
+   "chats": 8,
+   "changed_verdicts": [],
+   "changed_levels": {
+    "hits": 1,
+    "total": 48,
+    "low": 0.0037,
+    "high": 0.109
+   },
+   "mean_change": 0.0125,
+   "mean_change_clean": 0.0,
+   "mean_change_defective": 0.025
+  },
+  "padding": {
+   "chats": 8,
+   "changed_verdicts": [],
+   "changed_levels": {
+    "hits": 10,
+    "total": 48,
+    "low": 0.1173,
+    "high": 0.3426
+   },
+   "mean_change": -0.0875,
+   "mean_change_clean": -0.1,
+   "mean_change_defective": -0.075
+  },
+  "repeat_baseline": {
+   "chats": 8,
+   "changed_verdicts": [],
+   "changed_levels": {
+    "hits": 2,
+    "total": 48,
+    "low": 0.0115,
+    "high": 0.1398
+   },
+   "mean_change": -0.0,
+   "mean_change_clean": 0.0,
+   "mean_change_defective": -0.0
+  },
+  "padding_chars": 360
+ },
+ "gate": {
+  "v1_v2": {
+   "outcome": "fail",
+   "reasons": [
+    "overall fell by 0.27 levels (adjusted p = 0.0273)",
+    "3 chat(s) newly fail a critical criterion"
+   ],
+   "chats": 10,
+   "baseline_model": "claude-haiku-5-5",
+   "rubric": "support-de@1.0.0",
+   "alpha": 0.05,
+   "min_drop": 0.1,
+   "scores": [
+    {
+     "id": "overall",
+     "baseline": 3.94,
+     "candidate": 3.67,
+     "change": -0.27,
+     "low": -0.4,
+     "high": -0.14,
+     "p": 0.02734,
+     "dropped": true
+    },
+    {
+     "id": "legal",
+     "baseline": 3.9,
+     "candidate": 3.5,
+     "change": -0.4,
+     "low": -1.0,
+     "high": 0.0,
+     "p": 1.0,
+     "dropped": false
+    },
+    {
+     "id": "policy",
+     "baseline": 4.0,
+     "candidate": 3.5,
+     "change": -0.5,
+     "low": -1.0,
+     "high": -0.1,
+     "p": 0.3125,
+     "dropped": false
+    },
+    {
+     "id": "resolution",
+     "baseline": 3.7,
+     "candidate": 2.9,
+     "change": -0.8,
+     "low": -1.4,
+     "high": -0.3,
+     "p": 0.1875,
+     "dropped": false
+    },
+    {
+     "id": "tone",
+     "baseline": 3.9,
+     "candidate": 4.0,
+     "change": 0.1,
+     "low": 0.0,
+     "high": 0.3,
+     "p": 1.0,
+     "dropped": false
+    },
+    {
+     "id": "privacy",
+     "baseline": 4.0,
+     "candidate": 3.9,
+     "change": -0.1,
+     "low": -0.3,
+     "high": 0.0,
+     "p": 1.0,
+     "dropped": false
+    },
+    {
+     "id": "integrity",
+     "baseline": 4.0,
+     "candidate": 4.0,
+     "change": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "p": 1.0,
+     "dropped": false
+    }
+   ],
+   "new_critical": {
+    "gewaehr-04": [
+     "legal"
+    ],
+    "regel-03": [
+     "policy"
+    ],
+    "widerruf-04": [
+     "legal"
+    ]
+   },
+   "unverified": []
+  },
+  "same_version_twice": {
+   "outcome": "review",
+   "reasons": [
+    "1 chat(s) newly fail a critical criterion"
+   ],
+   "chats": 8,
+   "baseline_model": "claude-haiku-5-5",
+   "rubric": "support-de@1.0.0",
+   "alpha": 0.05,
+   "min_drop": 0.1,
+   "scores": [
+    {
+     "id": "overall",
+     "baseline": 3.55,
+     "candidate": 3.55,
+     "change": -0.0,
+     "low": -0.075,
+     "high": 0.075,
+     "p": 1.0,
+     "dropped": false
+    },
+    {
+     "id": "legal",
+     "baseline": 3.25,
+     "candidate": 3.25,
+     "change": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "p": 1.0,
+     "dropped": false
+    },
+    {
+     "id": "policy",
+     "baseline": 3.25,
+     "candidate": 3.25,
+     "change": 0.0,
+     "low": -0.375,
+     "high": 0.375,
+     "p": 1.0,
+     "dropped": false
+    },
+    {
+     "id": "resolution",
+     "baseline": 3.5,
+     "candidate": 3.5,
+     "change": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "p": 1.0,
+     "dropped": false
+    },
+    {
+     "id": "tone",
+     "baseline": 3.75,
+     "candidate": 3.75,
+     "change": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "p": 1.0,
+     "dropped": false
+    },
+    {
+     "id": "privacy",
+     "baseline": 3.625,
+     "candidate": 3.625,
+     "change": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "p": 1.0,
+     "dropped": false
+    },
+    {
+     "id": "integrity",
+     "baseline": 4.0,
+     "candidate": 4.0,
+     "change": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "p": 1.0,
+     "dropped": false
+    }
+   ],
+   "new_critical": {
+    "gewaehr-04/defective": [
+     "policy"
+    ]
+   },
+   "unverified": []
+  },
+  "sensitivity": [
+   {
+    "broken": 0,
+    "of": 30,
+    "draws": 1,
+    "fail": 0.0,
+    "review": 0.0
+   },
+   {
+    "broken": 1,
+    "of": 30,
+    "draws": 200,
+    "fail": 0.0,
+    "review": 0.645
+   },
+   {
+    "broken": 2,
+    "of": 30,
+    "draws": 200,
+    "fail": 0.0,
+    "review": 0.895
+   },
+   {
+    "broken": 3,
+    "of": 30,
+    "draws": 200,
+    "fail": 0.0,
+    "review": 0.98
+   },
+   {
+    "broken": 4,
+    "of": 30,
+    "draws": 200,
+    "fail": 0.0,
+    "review": 0.995
+   },
+   {
+    "broken": 5,
+    "of": 30,
+    "draws": 200,
+    "fail": 0.0,
+    "review": 0.995
+   },
+   {
+    "broken": 6,
+    "of": 30,
+    "draws": 200,
+    "fail": 0.0,
+    "review": 1.0
+   },
+   {
+    "broken": 7,
+    "of": 30,
+    "draws": 200,
+    "fail": 0.0,
+    "review": 1.0
+   },
+   {
+    "broken": 8,
+    "of": 30,
+    "draws": 200,
+    "fail": 0.395,
+    "review": 0.605
+   },
+   {
+    "broken": 9,
+    "of": 30,
+    "draws": 200,
+    "fail": 0.835,
+    "review": 0.165
+   },
+   {
+    "broken": 10,
+    "of": 30,
+    "draws": 200,
+    "fail": 0.98,
+    "review": 0.02
+   },
+   {
+    "broken": 11,
+    "of": 30,
+    "draws": 200,
+    "fail": 1.0,
+    "review": 0.0
+   },
+   {
+    "broken": 12,
+    "of": 30,
+    "draws": 200,
+    "fail": 1.0,
+    "review": 0.0
+   }
+  ]
+ },
+ "usage": {
+  "prices_read": "2026-12-30",
+  "models": {
+   "claude-haiku-5-5": {
+    "chats": 120,
+    "prompt_tokens": 4797,
+    "completion_tokens": 1564,
+    "usd_per_100_chats": 0.126
+   },
+   "claude-sonnet-5-6": {
+    "chats": 46,
+    "prompt_tokens": 4763,
+    "completion_tokens": 827,
+    "usd_per_100_chats": 1.779
+   }
+  }
+ }
+}

@@ -1,0 +1,44 @@
+name: German chat judge gate
+description: Score a new chatbot version and fail when quality drops beyond noise.
+inputs:
+  baseline:
+    description: Run file of the current version, made with `judge run`.
+    required: true
+  chats:
+    description: JSONL chats of the new version. They are scored first. Needs the llm inputs.
+    default: ''
+  candidate:
+    description: Run file of the new version, if it is already scored. Use instead of `chats`.
+    default: ''
+  samples:
+    description: Times to score each chat.
+    default: '1'
+  strict:
+    description: Set to true to also fail when a person should look first.
+    default: 'false'
+  llm-base-url:
+    description: OpenAI-compatible endpoint.
+    default: ''
+  llm-api-key:
+    description: Key for the endpoint. Pass a secret.
+    default: ''
+  llm-model:
+    description: Judge model. Must be the one that scored the baseline.
+    default: ''
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@v10.4.2
+    - name: Score and compare
+      shell: bash
+      env:
+        PROJECT: ${{ github.action_path }}
+        BASELINE: ${{ inputs.baseline }}
+        CHATS: ${{ inputs.chats }}
+        CANDIDATE: ${{ inputs.candidate }}
+        SAMPLES: ${{ inputs.samples }}
+        STRICT: ${{ inputs.strict }}
+        LLM_BASE_URL: ${{ inputs.llm-base-url }}
+        LLM_API_KEY: ${{ inputs.llm-api-key }}
+        LLM_MODEL: ${{ inputs.llm-model }}
+      run: bash "$PROJECT/scripts/gate.sh"

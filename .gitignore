@@ -11,3 +11,15 @@ node_modules/
 web/dist/
 *.tsbuildinfo
 .DS_Store
+
+# Private settings, never commit
+.env
+.env.*
+!.env.example
+.next/
+web/test-results/
+web/playwright-report/
+web/next-env.d.ts
+.vitest/
+
+.amplify/

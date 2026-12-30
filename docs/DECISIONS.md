@@ -50,3 +50,27 @@ A run is one JSON file. The cache is a folder. Postgres, Redis, Celery and Kuber
 ## 8. Recorded answers make the numbers checkable
 
 Every model answer behind the README is stored in `src/chatjudge/data/recordings.jsonl`, keyed by a hash of the full request. The demo, the tests and `scripts/measure.py` replay them, so anyone can recompute every number without a key. If the prompt or the rubric changes, the hash no longer matches and the replay fails loudly instead of showing old results for a new prompt.
+
+## 9. One set of rules, two languages of code
+
+The website must run on its host without a Python server, so the judge exists twice: Python for the tool and the gate, TypeScript for the website. Rubric, prompts and thresholds are data files read by both. `scripts/export_web.py` also writes cases with the answers of the Python code (quote positions, scores of 60 recorded answers, whole prompts), and the TypeScript tests must match them exactly. CI fails if the export is old.
+
+Rejected: a second hosted service for Python (another thing to run and secure), and Python in the browser (slow start, and the key must stay on a server).
+
+## 10. The suggested reply is checked for invented details, not for truth
+
+People will copy the suggestion, so an invented deadline is worse than none. Code takes every number with its unit, date, order id, code, link and address from the reply and looks for it in the facts, the customer's own messages and the legal notes. "24 Monate" matches "two years", "30 Tage" does not match "30 €", and numbers only the support side used do not count, because they may be the mistake. If something is missing, the reply is held back and the reason is shown.
+
+Rejected: asking a model whether the reply is correct. It shares the errors of the first one. Limit: a wrong promise without a number passes, so the page calls it a suggestion.
+
+## 11. One check is one request, and the server keeps nothing
+
+Scoring and the suggestion run in the same request, so there is no follow-up route that could be called without being counted. The price is that the result appears only when both are done. If the suggestion fails, the check is still shown.
+
+Several chats are several requests, one after the other, each counted. A saved link to a result would be handy, but these are customer chats, so the server keeps none of them. Personal data is replaced in the browser, before anything is sent, and the originals are put back into the reply there.
+
+## 12. An inbox, with the history in the visitor's browser
+
+The interface follows support inboxes and their quality score cards, because the people who need it use such software all day. A chat, the marked words and the score card stand side by side, so nobody has to scroll between a claim and its evidence.
+
+An inbox needs a history. It is kept in the browser's storage (at most 100 checks), only in the form that was sent, so replaced details are not in it. Drafts are not kept, because they still hold the originals. Each check can be deleted, and all together. Rejected: accounts with a database, which would mean storing customer chats for strangers. The price: on a shared computer the next person can read the history. The privacy page says how to delete it.

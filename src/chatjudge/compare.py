@@ -49,6 +49,12 @@ def _by_chat(run: Run, label: str) -> dict[str, list[Result]]:
     return grouped
 
 
+def _unchecked(results: list[Result]) -> set[str]:
+    return {
+        score.id for result in results for score in result.scores if score.status == "unchecked"
+    }
+
+
 def _fails(results: list[Result], criterion: str) -> bool:
     failing = sum(result.score(criterion).status == "fail" for result in results)
     return failing * 2 > len(results)
@@ -76,6 +82,10 @@ def compare_runs(
         odd = ", ".join(sorted(before.keys() ^ after.keys())[:5])
         raise JudgeError(f"The runs cover different chats (for example {odd}).")
 
+    for chat in before:
+        if _unchecked(before[chat]) != _unchecked(after[chat]):
+            raise JudgeError(f"Chat {chat!r} has shop facts in only one of the runs.")
+
     chats = sorted(before)
     ids = [criterion.id for criterion in rubric.criteria]
     names = ["overall", *ids]
@@ -89,7 +99,9 @@ def compare_runs(
     def level(results: list[Result], name: str) -> float:
         if name == "overall":
             return mean(result.overall or 0.0 for result in results)
-        return mean(result.score(name).level for result in results)
+        # The same constant on both sides, so an unchecked criterion cannot look like a change.
+        found = [result.score(name) for result in results]
+        return mean(4 if score.status == "unchecked" else score.level for score in found)
 
     rows = {
         name: [(level(before[chat], name), level(after[chat], name)) for chat in chats]

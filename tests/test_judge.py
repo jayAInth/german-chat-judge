@@ -69,3 +69,14 @@ def test_reversed_order_changes_only_the_order(rubric: Rubric, chat: Chat) -> No
     a = build_messages(chat, rubric)[0]["content"]
     b = build_messages(chat, rubric, "reversed")[0]["content"]
     assert a != b and sorted(a.split("\n")) == sorted(b.split("\n"))
+
+
+def test_without_facts_promises_are_unchecked_and_do_not_count(rubric: Rubric, chat: Chat) -> None:
+    low = {"level": 1, "evidence": [{"turn": 1, "quote": QUOTE}]}
+    bare = chat.model_copy(update={"facts": "  "})
+    scores = parse_scores(answer(rubric, policy=low), bare, rubric)
+    assert next(s for s in scores if s.id == "policy").status == "unchecked"
+    assert summarise(scores, rubric) == (4.0, "pass")
+    assert summarise(parse_scores(answer(rubric, policy=low), chat, rubric), rubric)[1] == "fail"
+    only = [s for s in scores if s.id == "policy"]
+    assert summarise(only, rubric)[1] == "review"  # nothing was judged

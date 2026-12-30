@@ -92,3 +92,16 @@ def test_unproven_low_scores_ask_for_a_person(rubric: Rubric) -> None:
     after.results[0].score("tone").status = "unverified"
     result = compare(rubric, make_run(rubric, [{}] * 12), after)
     assert (result.outcome, result.unverified) == ("review", ["chat-00: tone"])
+
+
+def test_an_unchecked_criterion_is_never_a_change(rubric: Rubric) -> None:
+    before, after = make_run(rubric, [{}] * 12), make_run(rubric, [{"policy": 1}] * 12)
+    for run in (before, after):
+        for result in run.results:
+            result.score("policy").status = "unchecked"
+            result.overall = 4.0
+            result.verdict = "pass"
+    assert compare(rubric, before, after).outcome == "pass"
+    after.results[0].score("policy").status = "pass"
+    with pytest.raises(JudgeError, match="facts in only one"):
+        compare(rubric, before, after)

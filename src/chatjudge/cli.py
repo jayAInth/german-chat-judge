@@ -57,7 +57,11 @@ def run(
 
     def show(result: Result) -> None:
         overall = "   -" if result.overall is None else f"{result.overall:.2f}"
-        failing = ", ".join(s.id for s in result.scores if s.status != "pass")
+        failing = ", ".join(
+            f"{s.id} (no facts)" if s.status == "unchecked" else s.id
+            for s in result.scores
+            if s.status != "pass"
+        )
         typer.echo(f"{result.verdict:6} {overall}  {result.chat_id}  {result.error or failing}")
 
     outcome = run_judge(

@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import unicodedata
 
-from chatjudge.models import Evidence, Turn
+from chatjudge.models import SHARED, Evidence, Turn
 
-MIN_QUOTE_CHARS = 8
+MIN_QUOTE_CHARS: int = SHARED["min_quote_chars"]
 _SAME = str.maketrans(
     {"„": '"', "“": '"', "”": '"', "«": '"', "»": '"', "’": "'", "‘": "'", "–": "-", "—": "-"}
 )

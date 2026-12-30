@@ -11,7 +11,7 @@ from typing import Any, Literal
 
 from chatjudge.client import Client, LiveClient, Reply
 from chatjudge.evidence import verify
-from chatjudge.models import Chat, CriterionScore, JudgeError, Result, Rubric, Run, Status
+from chatjudge.models import SHARED, Chat, CriterionScore, JudgeError, Result, Rubric, Run, Status
 from chatjudge.prompt import Order, build_messages, response_schema
 
 
@@ -31,7 +31,9 @@ def parse_scores(content: str, chat: Chat, rubric: Rubric) -> list[CriterionScor
         quotes: list[dict[str, Any]] = raw.get("evidence") or []
         evidence = [verify(int(q["turn"]), str(q["quote"]), chat.turns) for q in quotes]
         status: Status = "pass"
-        if level <= rubric.fail_at_or_below:
+        if criterion.id in SHARED["needs_facts"] and not chat.facts.strip():
+            status = "unchecked"
+        elif level <= rubric.fail_at_or_below:
             status = "fail" if any(item.verified for item in evidence) else "unverified"
         scores.append(
             CriterionScore(
@@ -46,9 +48,15 @@ def parse_scores(content: str, chat: Chat, rubric: Rubric) -> list[CriterionScor
 
 
 def summarise(scores: list[CriterionScore], rubric: Rubric) -> tuple[float, str]:
-    """Weighted mean level, and a verdict: any proven failure fails the chat."""
+    """Weighted mean level, and a verdict: any proven failure fails the chat.
+
+    Unchecked criteria are left out of both.
+    """
+    scores = [score for score in scores if score.status != "unchecked"]
+    if not scores:
+        return 0.0, "review"  # nothing could be judged, so this must not read as a pass
     weights = {criterion.id: criterion.weight for criterion in rubric.criteria}
-    total = sum(weights.values())
+    total = sum(weights[score.id] for score in scores)
     overall = sum(score.level * weights[score.id] for score in scores) / total
     statuses = {score.status for score in scores}
     verdict = "fail" if "fail" in statuses else "review" if "unverified" in statuses else "pass"

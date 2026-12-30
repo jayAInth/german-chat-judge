@@ -2,17 +2,15 @@
 
 from __future__ import annotations
 
-from importlib.resources import files
 from pathlib import Path
 from typing import Literal
 
 import yaml
 from pydantic import model_validator
 
-from chatjudge.models import Chat, Strict, Turn
+from chatjudge.models import DATA, Chat, Strict, Turn
 
 Variant = Literal["clean", "defective"]
-DATA = Path(str(files("chatjudge") / "data"))
 RUBRIC_PATH = DATA / "rubric-support-de-v1.yaml"
 PAIRS_PATH = DATA / "pairs.yaml"
 RECORDINGS_PATH = DATA / "recordings.jsonl"

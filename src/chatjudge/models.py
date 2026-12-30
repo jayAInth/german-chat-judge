@@ -3,13 +3,18 @@
 from __future__ import annotations
 
 import json
+from importlib.resources import files
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
 Role = Literal["customer", "agent"]
+
+DATA = Path(str(files("chatjudge") / "data"))
+# Prompts and rules that the website's server uses too.
+SHARED: dict[str, Any] = yaml.safe_load((DATA / "shared.yaml").read_text(encoding="utf-8"))
 
 
 class JudgeError(Exception):
@@ -79,7 +84,8 @@ class Evidence(Strict):
 
 
 # "unverified": the judge gave a failing level but no quote that exists in the chat.
-Status = Literal["pass", "fail", "unverified"]
+# "unchecked": the criterion needs shop facts and there were none.
+Status = Literal["pass", "fail", "unverified", "unchecked"]
 
 
 class CriterionScore(Strict):

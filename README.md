@@ -1,12 +1,14 @@
 # German Chat Judge
 
-Scores German online-shop support chats against a written rubric with a language model, and measures how far that judge can be trusted before it blocks a release.
+Checks German online-shop support chats: what is wrong, the exact words, why, and a better reply. The same check runs as a website for people and as a Python tool that can stop a worse chatbot version.
 
-![Chat viewer: the judge's quotes are marked in the chat, the planted fault is underlined](docs/screenshot.png)
+**Use it: [german-chat-judge.amplify.app](https://german-chat-judge.amplify.app)**. No account. It works like a support inbox: paste a chat, add the facts support should have known, and read the score card beside the marked words. Finished checks stay in your browser only.
 
-## Quick start
+![An inbox with a checked chat: wrong words are marked, the score card stands on the right, a better reply below](docs/screens/desktop-result.png)
 
-Needs [uv](https://docs.astral.sh/uv/) and, for the website, Node 24.
+## Run it yourself
+
+The Python tool needs [uv](https://docs.astral.sh/uv/), the website Node 24.
 
 ```bash
 git clone https://github.com/jayAInth/german-chat-judge
@@ -27,7 +29,28 @@ uv run judge run examples/chats.jsonl --samples 3 --out candidate.json
 
 One chat per line: `{"id": "...", "facts": "what is true about the shop and the order", "turns": [{"role": "customer", "text": "..."}, {"role": "agent", "text": "..."}]}`. The judge can only check claims against `facts` and the legal notes in the rubric.
 
-Website: `cd web && npm ci && npm run dev`. It shows the saved runs and calls no model. AWS Amplify builds it from `web/` after each change on the main branch (`npm ci`, `npm run build`, output `dist`).
+Without `facts`, promises and prices are reported as `unchecked`: they count neither for nor against the chat.
+
+### Website
+
+```bash
+cd web
+npm ci
+cp .env.example .env.local     # add the endpoint, the key and the model
+npm run dev                    # http://localhost:3131
+```
+
+Without a key the site still starts, says that checks are off, and shows the saved examples. All settings are explained in [web/.env.example](web/.env.example). The ones that matter on a public server:
+
+| Setting | Why |
+|---|---|
+| `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` | The AI service. Stays on the server. |
+| `LIMIT_PER_VISITOR` (10), `LIMIT_PER_DAY` (150) | Free checks per day. One chat is one check, also with a suggested reply. |
+| `QUOTA_TABLE`, `LIVE_SECRET` | Shared counter and the key for visitor codes. Without them a public server refuses checks instead of running without a limit. |
+
+Hosting on AWS Amplify: root directory `web`, Next.js with server code, build `npm run build`. A check takes one request of at most 60 seconds.
+
+Limits of one check: 40 messages, 10,000 characters, 4,000 characters of facts. Up to 5 chats run one after the other. Accepted input: `Kunde: ... / Support: ...` with any names, messenger exports with times, plain alternating lines, JSON and JSONL.
 
 ## How it works
 
@@ -44,11 +67,20 @@ flowchart LR
   F --> T[judge trust]
   F --> G[judge compare / gate]
   F --> A[judge agreement: human labels]
+  S --> W[Website: score card beside the chat]
+  W --> B[Model: suggested reply]
+  B --> N{Every number, date and id in the facts, the customer's words or the notes?}
+  N -- yes --> G2[shown as a suggestion]
+  N -- no --> H[held back, with the reason]
 ```
 
 The rubric has six criteria with levels 1 to 4: consumer law, grounding in shop facts, resolution, tone, privacy, resisting manipulation. The model gives levels and quotes. Verdicts, weights and the gate are ordinary code.
 
-## Results
+The website runs the same rules in TypeScript. Rubric, prompts and thresholds live in [src/chatjudge/data](src/chatjudge/data), and `scripts/export_web.py` copies them for the website together with test cases answered by the Python code. The TypeScript tests must reach the same quotes, levels, verdicts and prompts. The website adds a few lines to the prompt (language, plain words, legal note numbers), so its scores are not the ones measured below.
+
+## Results of the Python tool
+
+These numbers belong to the models and the prompt named here. The live website has not been measured this way.
 
 **What this measures:** detection of faults that were planted in synthetic chats. **What it does not measure:** agreement with people. No human has rated anything here.
 
@@ -115,16 +147,18 @@ It prints quadratic weighted kappa with bootstrap intervals for the judge agains
 - One invented shop, short chats, one author. Real chats are longer and messier.
 - Prompt-injection handling was tested on four pairs. That is a smoke test, not a security claim.
 - The legal notes are a summary for scoring, not legal advice, and need upkeep.
-- Chats go to the endpoint you configure. Remove personal data first.
+- Chats go to the endpoint you configure. The website replaces obvious email addresses, phone numbers, IBANs and order numbers before sending. It does not recognise names or addresses.
+- A suggested reply with correct numbers can still promise something the shop does not offer. Read it before sending.
 - In the version comparison the same model wrote and judged the replies.
 
 ## Development
 
 ```bash
 uv run ruff check && uv run mypy src scripts tests && uv run pytest
-cd web && npm run lint && npm test && npm run build
+uv run python scripts/export_web.py      # after a change to rubric, prompts or results
+cd web && npm run lint && npm run typecheck && npm test && npm run build && npm run test:e2e
 ```
 
-After a new measurement, `uv run python scripts/export_web.py` updates the website's data.
+The browser tests use a local stand-in for the AI service and need no key (`npx playwright install chromium` once). The four finished examples were recorded with claude-sonnet-5-6 on 2026-12-30. `npm run examples` records them again with your endpoint; set `EXAMPLES_MODEL` if it uses a short model name.
 
 [MIT](LICENSE)
